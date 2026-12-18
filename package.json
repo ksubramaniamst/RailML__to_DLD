@@ -1,0 +1,68 @@
+{
+  "name": "railml-to-dld-converter",
+  "version": "1.0.0",
+  "description": "An Electron application to convert RailML files to DLD format with separate tabs for main elements",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dist:portable": "electron-builder --win portable",
+    "dist:dir": "electron-builder --dir"
+  },
+  "keywords": [
+    "railml",
+    "dld",
+    "DLD",
+    "converter",
+    "electron",
+    "railway"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^40.6.1",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "exceljs": "^4.4.0",
+    "oracledb": "^6.7.1",
+    "saxes": "^5.0.1"
+  },
+  "build": {
+    "appId": "com.tnsw.railml.extractor",
+    "productName": "RailML DLD Extractor",
+    "files": [
+      "main.js",
+      "dld-xml-stream.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "oracle-client",
+        "to": "oracle-client",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}

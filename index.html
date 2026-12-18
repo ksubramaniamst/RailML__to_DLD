@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLD Converter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RailML >> DLD Converter</h1>
+            <p>Extract all RailML data including operational points, equipment, tracks, connections, and references with complete structural information</p>
+        </header>
+
+        <main>
+            <div class="file-section">
+                <h2>Select RailML File</h2>
+                <button id="selectFileBtn" class="btn primary">Select RailML File</button>
+                <div id="selectedFile" class="file-info"></div>
+
+                <details class="section-toggle ui-hidden">
+                    <summary>XSD Schema (Optional)</summary>
+                    <div class="section-toggle-content">
+                        <p class="help-text">Select the timetable3.xsd file to enhance extraction with timetable-specific element definitions, data types, constraints, and comprehensive documentation for all timetable elements</p>
+                        <button id="selectXsdBtn" class="btn secondary">Select XSD Schema</button>
+                        <div id="selectedXsd" class="file-info"></div>
+                    </div>
+                </details>
+
+                <h3 class="ui-hidden">Timetable Selection</h3>
+                <p class="help-text ui-hidden">Choose which timetable to process from the selected RailML file</p>
+                <div class="timetable-type-group ui-hidden" role="radiogroup" aria-label="Timetable Type">
+                    <label>
+                        <input type="radio" name="timetableType" value="DWTT">
+                        DWTT
+                    </label>
+                    <label>
+                        <input type="radio" name="timetableType" value="SWTT" checked>
+                        SWTT
+                    </label>
+                </div>
+                <select id="timetableSelect" class="timetable-select ui-hidden" disabled>
+                    <option value="">Select a RailML file first</option>
+                </select>
+
+                <details id="oracleStatusPanel" class="oracle-status-panel ui-hidden">
+                    <summary>Oracle Runtime Status</summary>
+                    <div class="oracle-status-content">
+                        <div id="oracleStatusSummary" class="oracle-status-summary">Loading Oracle runtime status...</div>
+                        <div id="oracleStatusDetails" class="oracle-status-details"></div>
+                    </div>
+                </details>
+
+                <h3 class="ui-hidden">Mapping Configuration (Optional)</h3>
+                <p class="help-text ui-hidden">Select a CSV mapping file to transform RailML element names, attribute values, and apply custom formatting. Supports hierarchical path mapping like "Validity.weekpattern.startdate"</p>
+                <button id="selectMappingBtn" class="btn secondary ui-hidden">Select Mapping File</button>
+                <div id="selectedMapping" class="file-info ui-hidden"></div>
+            </div>
+
+            <div class="conversion-section">
+                <h2>DLD</h2>
+                <div class="options ui-hidden">
+                    <label>
+                        <input type="checkbox" id="includeAttributes" checked>
+                        Include element attributes
+                    </label>
+                    <label>
+                        <input type="checkbox" id="includeHierarchy" checked>
+                        Include element hierarchy
+                    </label>
+                    <label>
+                        <input type="checkbox" id="includeTextContent" checked>
+                        Include text content
+                    </label>
+                    <label>
+                        <input type="checkbox" id="resolveCrossReferences" checked>
+                        Resolve cross-references (ID/Ref links)
+                    </label>
+                    <label>
+                        Max reference depth:
+                        <select id="maxReferenceDepth">
+                            <option value="1">1 level</option>
+                            <option value="2">2 levels</option>
+                            <option value="3">3 levels</option>
+                            <option value="5" selected>5 levels</option>
+                            <option value="10">10 levels</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="output-location-section">
+                    <label for="dldOutputPath">Output Location</label>
+                    <div class="output-location-row">
+                        <input type="text" id="dldOutputPath" class="output-path-input" placeholder="Loading default path..." readonly>
+                        <button id="browseDldPathBtn" class="btn secondary">Browse</button>
+                    </div>
+                </div>
+                <div class="dld-buttons">
+                    <button id="createDatasetBtn" class="btn secondary" disabled>Create DLD V3.20</button>
+                    <button id="createDatasetV203Btn" class="btn secondary" disabled hidden>Create DLD V2.03</button>
+                </div>
+                
+                <div id="datasetInfo" class="dataset-info ui-hidden" style="display: none;">
+                    <h3>Dataset Information</h3>
+                    <div id="datasetSummary" class="dataset-summary"></div>
+                    
+                    <h3>Export Options</h3>
+                    <div class="export-buttons">
+                        <button id="exportToExcelBtn" class="btn">Export to Excel</button>
+                        <button id="exportToJsonBtn" class="btn">Export to JSON</button>
+                        <button id="exportToCsvBtn" class="btn">Export to CSV</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <h2>Progress & Output</h2>
+                <div id="progressBar" class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div id="statusMessage" class="status-message">Ready to convert</div>
+                <div id="resultInfo" class="result-info"></div>
+                <section id="logFilesInfo" class="log-files-info" aria-labelledby="logFilesHeading" aria-live="polite" hidden>
+                    <h3 id="logFilesHeading">Log Files</h3>
+                    <div id="logFilesList"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Electron build artifacts
+/dist/
+/dld/
+
+# Local runtime and generated output
+*.log
+/sysdate
+/RailML_ProcessedOutput_*.txt
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+oracle-client/*
+!oracle-client/README.txt

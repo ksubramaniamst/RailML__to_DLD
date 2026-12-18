@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<railML xmlns="https://www.railml.org/schemas/3.1" version="3.1">
+  <timetable>
+    <!-- Operational Trains with IDs that will be referenced -->
+    <operationalTrains>
+      <operationalTrain trainNumber="IC123" trainType="passenger" id="OT_001">
+        <operationalTrainVariant id="TV_123" trainType="intercity">
+          <trainName name="Intercity Express"/>
+          <trainInformation departure="08:30:00" arrival="12:45:00"/>
+        </operationalTrainVariant>
+        <operationalTrainVariant id="TV_124" trainType="express">
+          <trainName name="Express Service"/>
+          <trainInformation departure="09:15:00" arrival="13:30:00"/>
+        </operationalTrainVariant>
+      </operationalTrain>
+      
+      <operationalTrain trainNumber="RE456" trainType="regional" id="OT_002">
+        <operationalTrainVariant id="TV_456" trainType="regional">
+          <trainName name="Regional Express"/>
+          <trainInformation departure="10:00:00" arrival="14:20:00"/>
+        </operationalTrainVariant>
+      </operationalTrain>
+    </operationalTrains>
+
+    <!-- Commercial Trains -->
+    <commercialTrains>
+      <commercialTrain commercialTrainNumber="IC123-Commercial" id="CT_001">
+        <operationalTrainRef trainRef="OT_001"/>
+      </commercialTrain>
+    </commercialTrains>
+
+    <!-- Operational Connections that reference the train variants -->
+    <operationalConnections>
+      <operationalConnection id="CONN_001" connectionType="direct">
+        <Connector id="CONN_IN">
+          <operationalTrainReference trainVariantRef="TV_123" arrivalRef="arrival_001"/>
+        </Connector>
+        <Connector id="CONN_OUT">
+          <operationalTrainReference trainVariantRef="TV_456" departureRef="departure_002"/>
+        </Connector>
+      </operationalConnection>
+      
+      <operationalConnection id="CONN_002" connectionType="transfer">
+        <Connector id="CONN_TRANSFER">
+          <operationalTrainReference trainVariantRef="TV_124" arrivalRef="arrival_003"/>
+          <commercialTrainRef trainRef="CT_001"/>
+        </Connector>
+      </operationalConnection>
+    </operationalConnections>
+
+    <!-- Commercial Connections with deeper references -->
+    <commercialConnections>
+      <commercialConnection id="CC_001" connectionType="booking">
+        <passengerConnection>
+          <operationalConnectionRef connectionRef="CONN_001"/>
+          <transferTime minTime="PT5M" maxTime="PT30M"/>
+        </passengerConnection>
+      </commercialConnection>
+    </commercialConnections>
+
+    <!-- Validities -->
+    <validities>
+      <validity id="VAL_001" validFrom="2024-03-01" validTo="2024-12-31">
+        <bitmaskvalidity>
+          <weekpatterns>
+            <weekpattern id="WP_DAILY" startdate="2024-03-01" enddate="2024-12-31" weekdays="1234567"/>
+            <weekpattern id="WP_WEEKDAYS" startdate="2024-03-01" enddate="2024-12-31" weekdays="12345"/>
+          </weekpatterns>
+        </bitmaskvalidity>
+        <trainValidityRef trainRef="OT_001"/>
+        <trainValidityRef trainRef="OT_002"/>
+      </validity>
+    </validities>
+
+    <!-- Categories with references -->
+    <categories>
+      <category id="CAT_PASSENGER" name="Passenger Service">
+        <trainCategoryRef trainRef="OT_001"/>
+      </category>
+      <category id="CAT_REGIONAL" name="Regional Service">
+        <trainCategoryRef trainRef="OT_002"/>
+      </category>
+    </categories>
+
+    <!-- Transport Services -->
+    <transportServices>
+      <transportService id="TS_001" serviceType="passenger">
+        <operationalTrainRef trainRef="OT_001"/>
+        <validityRef validityRef="VAL_001"/>
+        <categoryRef categoryRef="CAT_PASSENGER"/>
+      </transportService>
+    </transportServices>
+  </timetable>
+</railML>
